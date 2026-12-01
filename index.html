@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>citrin's Ai Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        citrinPurple: '#560d7a',
+                        citrinBlue: '#0d507a',
+                        citrinBlack: '#000000',
+                        citrinWhite: '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-citrinBlack text-citrinWhite font-sans min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-citrinPurple selection:text-citrinWhite">
+
+    <!-- Interactive Canvas Background -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Ambient Glow Orbs using strict palette -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-citrinPurple rounded-full mix-blend-screen filter blur-[128px] opacity-50 pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-citrinBlue rounded-full mix-blend-screen filter blur-[128px] opacity-50 pointer-events-none z-0"></div>
+
+    <!-- Header Section -->
+    <header class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-12 pb-8 flex flex-col items-center text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-citrinWhite/20 bg-citrinBlack/60 backdrop-blur-md mb-6 shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-citrinBlue animate-ping"></span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-citrinWhite/90">Simulations • Sites • Games</span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-4 bg-gradient-to-r from-citrinWhite via-citrinWhite to-citrinWhite/70 bg-clip-text text-transparent">
+            citrin's Ai Portfolio
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="max-w-2xl text-base sm:text-lg text-citrinWhite/80 font-light leading-relaxed mb-8">
+            Exploring the intersection of artificial intelligence, interactive web architecture, and playable digital worlds.
+        </p>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap justify-center gap-3" id="filterContainer">
+            <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-gradient-to-r from-citrinPurple to-citrinBlue text-citrinWhite border border-citrinWhite/30 shadow-[0_0_15px_rgba(86,13,122,0.6)]">
+                All Creations
+            </button>
+            <button data-filter="simulation" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-citrinBlack/80 text-citrinWhite/70 hover:text-citrinWhite border border-citrinWhite/15 hover:border-citrinBlue">
+                Simulations
+            </button>
+            <button data-filter="game" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-citrinBlack/80 text-citrinWhite/70 hover:text-citrinWhite border border-citrinWhite/15 hover:border-citrinPurple">
+                Games
+            </button>
+            <button data-filter="site" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-citrinBlack/80 text-citrinWhite/70 hover:text-citrinWhite border border-citrinWhite/15 hover:border-citrinBlue">
+                Web Sites
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Center Cards Grid -->
+    <main class="relative z-10 w-full max-w-6xl mx-auto px-6 py-8 flex-grow flex items-center justify-center">
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+            <!-- Cards are dynamically injected via JS for easy editing & filtering -->
+        </div>
+    </main>
+
+    <!-- Custom Notification Toast (Replaces alert) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-citrinBlack border border-citrinPurple text-citrinWhite px-5 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(86,13,122,0.8)] flex items-center gap-3 backdrop-blur-xl">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-citrinPurple to-citrinBlue flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-rocket text-xs text-citrinWhite"></i>
+            </div>
+            <div>
+                <p id="toastTitle" class="text-sm font-bold text-citrinWhite">Launching Project</p>
+                <p id="toastMessage" class="text-xs text-citrinWhite/75">Opening destination link...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full border-t border-citrinWhite/10 bg-citrinBlack/80 backdrop-blur-md mt-12">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm bg-gradient-to-br from-citrinPurple to-citrinBlue inline-block"></span>
+                <span class="font-display font-bold text-sm tracking-wide">citrin's Ai Portfolio</span>
+            </div>
+            <p class="text-xs text-citrinWhite/60">
+                Crafted with AI • Powered by Imagination
+            </p>
+            <div class="flex items-center gap-4">
+                <button onclick="copyPortfolioUrl()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-citrinWhite/20 hover:border-citrinWhite/50 hover:bg-citrinWhite/5 transition-colors flex items-center gap-2">
+                    <i class="fa-regular fa-copy"></i> Share Portfolio
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Background Animation -->
+    <script>
+        /**
+         * Portfolio Projects Data
+         * Easily update titles, descriptions, images, categories, and links right here!
+         */
+        const portfolioProjects = [
+            {
+                id: 1,
+                title: "Neural Gravity Sandbox",
+                category: "simulation",
+                categoryLabel: "3D Simulation",
+                description: "An interactive N-body astrophysics particle simulator where users manipulate dark matter wells and watch emergent orbital mechanics.",
+                image: "https://placehold.co/600x360/560d7a/ffffff?text=Neural+Gravity+Sim",
+                link: "#simulation-gravity",
+                tags: ["Physics", "WebGL", "AI Logic"]
+            },
+            {
+                id: 2,
+                title: "CyberGrid Arena",
+                category: "game",
+                categoryLabel: "Arcade Game",
+                description: "Fast-paced neon tactical arena shooter featuring adaptive AI enemies that learn your movement patterns in real time.",
+                image: "https://placehold.co/600x360/0d507a/ffffff?text=CyberGrid+Arena",
+                link: "#game-cybergrid",
+                tags: ["Arcade", "Adaptive AI", "60 FPS"]
+            },
+            {
+                id: 3,
+                title: "SynthWave Studio Web",
+                category: "site",
+                categoryLabel: "Interactive Site",
+                description: "A browser-based procedural audio synthesizer and visual waveform generator built for ambient electronic soundscapes.",
+                image: "https://placehold.co/600x360/000000/ffffff?text=SynthWave+Studio",
+                link: "#site-synthwave",
+                tags: ["WebAudio", "UI/UX", "Generative"]
+            },
+            {
+                id: 4,
+                title: "Swarm Intelligence Lab",
+                category: "simulation",
+                categoryLabel: "AI Simulation",
+                description: "Boids flocking and ant-colony pheromone pathfinding experiment demonstrating decentralized collective intelligence.",
+                image: "https://placehold.co/600x360/0d507a/ffffff?text=Swarm+Intelligence",
+                link: "#simulation-swarm",
+                tags: ["Algorithms", "Emergence", "Canvas"]
+            },
+            {
+                id: 5,
+                title: "Void Runner 2099",
+                category: "game",
+                categoryLabel: "Endless Runner",
+                description: "High-speed procedural obstacle course through deep space sectors with dynamic difficulty scaling and combo multipliers.",
+                image: "https://placehold.co/600x360/560d7a/ffffff?text=Void+Runner+2099",
+                link: "#game-voidrunner",
+                tags: ["Action", "Procedural", "High Score"]
+            },
+            {
+                id: 6,
+                title: "Aether Prompt Architect",
+                category: "site",
+                categoryLabel: "Web Tool",
+                description: "A sleek visual node editor for structuring complex multi-step AI workflows, templates, and creative directives.",
+                image: "https://placehold.co/600x360/000000/ffffff?text=Aether+Architect",
+                link: "#site-aether",
+                tags: ["Productivity", "Workflow", "Tooling"]
+            }
+        ];
+
+        // DOM Elements
+        const projectsGrid = document.getElementById('projectsGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const toastEl = document.getElementById('toastNotification');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout;
+
+        /**
+         * Displays a non-blocking custom notification toast
+         */
+        function showToast(title, message) {
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            toastEl.classList.remove('translate-y-24', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        /**
+         * Handles card link interaction safely
+         */
+        function handleProjectLaunch(event, title, link) {
+            if (link.startsWith('#')) {
+                event.preventDefault();
+                showToast(title, "Replace '#' in the code with your live project URL!");
+            } else {
+                showToast("Opening " + title, "Launching in a new tab...");
+            }
+        }
+
+        /**
+         * Copies current URL using fallback execCommand for iframe compatibility
+         */
+        function copyPortfolioUrl() {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = window.location.href;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast("Link Copied!", "Portfolio URL copied to your clipboard.");
+            } catch (err) {
+                showToast("Share Portfolio", "Ready to share citrin's Ai Portfolio!");
+            }
+        }
+
+        /**
+         * Renders project cards into the centered grid
+         */
+        function renderCards(filterCategory = 'all') {
+            projectsGrid.innerHTML = '';
+
+            const filtered = filterCategory === 'all' 
+                ? portfolioProjects 
+                : portfolioProjects.filter(p => p.category === filterCategory);
+
+            filtered.forEach(project => {
+                // Determine badge accent based on category using strictly #560d7a and #0d507a
+                const badgeBg = project.category === 'game' 
+                    ? 'bg-citrinPurple' 
+                    : project.category === 'simulation' 
+                        ? 'bg-citrinBlue' 
+                        : 'bg-gradient-to-r from-citrinPurple to-citrinBlue';
+
+                const card = document.createElement('article');
+                card.className = `
+                    group relative flex flex-col justify-between rounded-2xl overflow-hidden
+                    bg-citrinBlack/90 border border-citrinWhite/15 backdrop-blur-md
+                    transition-all duration-300 ease-out
+                    hover:-translate-y-2 hover:border-citrinWhite/50
+                    hover:shadow-[0_12px_35px_-5px_rgba(86,13,122,0.65),0_8px_20px_-6px_rgba(13,80,122,0.65)]
+                `;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-48 w-full overflow-hidden bg-citrinBlack border-b border-citrinWhite/10">
+                            <img 
+                                src="${project.image}" 
+                                alt="${project.title}" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x360/000000/ffffff?text=${encodeURIComponent(project.title)}';"
+                                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <!-- Subtle Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-citrinBlack via-transparent to-transparent opacity-80"></div>
+                            
+                            <!-- Category Pill -->
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold tracking-wide text-citrinWhite ${badgeBg} border border-citrinWhite/25 shadow-md">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6 pb-4">
+                            <h2 class="font-display text-xl font-bold text-citrinWhite mb-2 group-hover:text-citrinWhite transition-colors">
+                                ${project.title}
+                            </h2>
+                            <p class="text-sm text-citrinWhite/75 leading-relaxed mb-4">
+                                ${project.description}
+                            </p>
+                            
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-2 mb-2">
+                                ${project.tags.map(tag => `
+                                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-citrinWhite/5 text-citrinWhite/80 border border-citrinWhite/10">
+                                        ${tag}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer / Action Link -->
+                    <div class="px-6 pb-6 pt-2">
+                        <a 
+                            href="${project.link}" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            onclick="handleProjectLaunch(event, '${project.title.replace(/'/g, "\\'")}', '${project.link}')"
+                            class="w-full py-3 px-4 rounded-xl font-semibold text-sm text-citrinWhite
+                                   bg-gradient-to-r from-citrinPurple to-citrinBlue
+                                   hover:from-citrinBlue hover:to-citrinPurple
+                                   border border-citrinWhite/25
+                                   flex items-center justify-center gap-2
+                                   transition-all duration-300 shadow-md group-hover:shadow-[0_0_20px_rgba(13,80,122,0.7)]"
+                        >
+                            <span>Visit Site</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                        </a>
+                    </div>
+                `;
+
+                projectsGrid.appendChild(card);
+            });
+        }
+
+        // Setup Filter Button Listeners
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all buttons
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-gradient-to-r', 'from-citrinPurple', 'to-citrinBlue', 'text-citrinWhite', 'border-citrinWhite/30', 'shadow-[0_0_15px_rgba(86,13,122,0.6)]');
+                    b.classList.add('bg-citrinBlack/80', 'text-citrinWhite/70', 'border-citrinWhite/15');
+                });
+
+                // Activate clicked button
+                btn.classList.remove('bg-citrinBlack/80', 'text-citrinWhite/70', 'border-citrinWhite/15');
+                btn.classList.add('bg-gradient-to-r', 'from-citrinPurple', 'to-citrinBlue', 'text-citrinWhite', 'border-citrinWhite/30', 'shadow-[0_0_15px_rgba(86,13,122,0.6)]');
+
+                const category = btn.getAttribute('data-filter');
+                renderCards(category);
+            });
+        });
+
+        /**
+         * Interactive Neural Constellation Background Canvas
+         * Uses strictly #560d7a, #0d507a, #000, and #fff
+         */
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.2 + 1;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                // Strictly use the 3 light/accent colors from palette
+                const palette = ['#560d7a', '#0d507a', '#ffffff'];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                // Subtle mouse repulsion
+                if (mouse.x !== null && mouse.y !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        const force = (mouse.radius - distance) / mouse.radius;
+                        this.x -= (dx / distance) * force * 1.5;
+                        this.y -= (dy / distance) * force * 1.5;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 14000), 85);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        const opacity = 1 - dist / 130;
+                        // Alternate connection lines between #560d7a and #0d507a
+                        ctx.strokeStyle = i % 2 === 0 
+                            ? `rgba(86, 13, 122, ${opacity * 0.65})` 
+                            : `rgba(13, 80, 122, ${opacity * 0.65})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        // Initialize on Window Load
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function() {
+            renderCards('all');
+            resizeCanvas();
+            animateCanvas();
+        };
+    </script>
+</body>
+</html>
