@@ -545,11 +545,11 @@
         const cardThemes = [
             { gradient: 'from-pink-600 via-rose-900 to-indigo-950', accent: '#ff2a85', icon: 'fa-fire-flame-curved' },
             { gradient: 'from-cyan-500 via-indigo-900 to-slate-950', accent: '#00f0ff', icon: 'fa-bolt' },
-            { gradient: 'from-purple-600 via-fuchsia-900 to-slate-950', accent: '#e040fb', icon: 'fa-moon' },
-            { gradient: 'from-amber-500 via-pink-800 to-purple-950', accent: '#ff9e00', icon: 'fa-sun' }
+            { gradient: 'from-purple-600 via-fuchsia-900 to-slate-950', accent: '#d500f9', icon: 'fa-champagne-glasses' },
+            { gradient: 'from-amber-500 via-pink-800 to-purple-950', accent: '#ff9100', icon: 'fa-sun' }
         ];
 
-        // App State
+        // Application State
         let allProfiles = [];
         let deckQueue = [];
         let swipedHistory = [];
@@ -558,13 +558,30 @@
         // DOM Elements
         const cardDeckEl = document.getElementById('cardDeck');
         const emptyStateEl = document.getElementById('emptyState');
+        const matchCountBadge = document.getElementById('matchCountBadge');
         const sideArrowLeft = document.getElementById('sideArrowLeft');
         const sideArrowRight = document.getElementById('sideArrowRight');
-        const matchCountBadge = document.getElementById('matchCountBadge');
 
-        // Resolve local portrait path in /images folder (e.g., images/p1.png)
+        // Resolve local portrait path in /images folder (e.g., images/p1.jpeg)
         function getProfileImagePath(profile) {
-            return profile.image || `images/${profile.id}.png`;
+            return profile.image || `images/${profile.id}.jpeg`;
+        }
+
+        // Fallback handler if an image uses .jpg or .png instead of .jpeg
+        function handleImageFallback(imgEl, profileId) {
+            const tried = imgEl.dataset.tried || 'jpeg';
+            if (tried === 'jpeg') {
+                imgEl.dataset.tried = 'jpg';
+                imgEl.src = `images/${profileId}.jpg`;
+            } else if (tried === 'jpg') {
+                imgEl.dataset.tried = 'png';
+                imgEl.src = `images/${profileId}.png`;
+            } else {
+                imgEl.style.display = 'none';
+                if (imgEl.nextElementSibling) {
+                    imgEl.nextElementSibling.classList.remove('hidden');
+                }
+            }
         }
 
         // Initialize Application
@@ -656,9 +673,9 @@
 
                 <!-- Top Neon Banner + Local Portrait Image -->
                 <div class="relative h-56 sm:h-64 w-full bg-gradient-to-br ${profile.gradient} p-5 flex flex-col justify-between overflow-hidden">
-                    <!-- Portrait Image from /images folder (falls back cleanly to gradient + icon if missing) -->
+                    <!-- Portrait Image from /images folder (falls back cleanly across .jpeg/.jpg/.png or to gradient + icon) -->
                     <img src="${photoPath}" alt="${escapeHTML(profile.name)}"
-                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        onerror="handleImageFallback(this, '${escapeHTML(profile.id)}')"
                         class="portrait-img absolute inset-0 w-full h-full object-cover object-center" />
                     
                     <!-- Fallback Neon Emblem (Shown if no local image exists for custom user ads) -->
@@ -900,7 +917,7 @@
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${p.gradient} flex items-center justify-center shrink-0 border border-white/15 overflow-hidden">
                             <img src="${thumb}" alt="${escapeHTML(p.name)}"
-                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                onerror="handleImageFallback(this, '${escapeHTML(p.id)}')"
                                 class="w-full h-full object-cover" />
                             <i class="hidden fa-solid ${p.icon || 'fa-pepper-hot'} text-white"></i>
                         </div>
