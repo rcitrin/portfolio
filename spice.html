@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miami Spice - Nightlife Dating</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        miami: {
+                            dark: '#090414',
+                            card: '#140b29',
+                            pink: '#ff2a85',
+                            cyan: '#00f0ff',
+                            purple: '#9d4edd',
+                            sunset: '#ff7b00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Miami Nighttime Background & Neon Effects */
+        body {
+            background-color: #090414;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(0, 240, 255, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(157, 78, 221, 0.22) 0%, transparent 50%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Subtle Synthwave Grid Horizon at bottom */
+        .miami-grid {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 35vh;
+            background-image: 
+                linear-gradient(to right, rgba(255, 42, 133, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: bottom;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .neon-text-pink {
+            text-shadow: 0 0 10px rgba(255, 42, 133, 0.7), 0 0 25px rgba(255, 42, 133, 0.4);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 25px rgba(0, 240, 255, 0.4);
+        }
+
+        .neon-border {
+            box-shadow: 0 0 20px rgba(255, 42, 133, 0.25), inset 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        /* Card Stack Styling */
+        .swipe-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 2rem;
+            background: linear-gradient(165deg, #1e113d 0%, #0d061f 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 42, 133, 0.18);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            touch-action: none;
+            cursor: grab;
+            will-change: transform;
+        }
+
+        .swipe-card:active {
+            cursor: grabbing;
+        }
+
+        .swipe-card.dragging {
+            transition: none !important;
+        }
+
+        /* Custom Scrollbar for Intro text inside cards */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 42, 133, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Custom Select Dropdown Arrow */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col justify-between relative">
+
+    <!-- Decorative Synthwave Horizon Grid & Large Miami Palm Silhouettes -->
+    <div class="miami-grid"></div>
+    
+    <!-- Left Large Palm Silhouette Cluster -->
+    <div class="fixed bottom-0 -left-6 sm:left-0 opacity-45 pointer-events-none z-0">
+        <svg class="w-48 h-72 sm:w-80 sm:h-[440px]" viewBox="0 0 320 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="palmGradLeft" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1a0936"/>
+                    <stop offset="100%" stop-color="#05020a"/>
+                </linearGradient>
+            </defs>
+            <!-- Tall Main Palm -->
+            <path d="M55 440C62 320 85 210 135 120" stroke="url(#palmGradLeft)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M55 440C62 320 85 210 135 120" stroke="#ff2a85" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+            <path d="M135 120C95 95 40 105 10 140C45 120 90 115 135 120Z" fill="url(#palmGradLeft)" stroke="#00f0ff" stroke-opacity="0.3" stroke-width="1.5"/>
+            <path d="M135 120C115 65 65 45 25 60C65 62 105 82 135 120Z" fill="url(#palmGradLeft)" stroke="#ff2a85" stroke-opacity="0.35" stroke-width="1.5"/>
+            <path d="M135 120C165 65 220 65 260 95C215 85 170 90 135 120Z" fill="url(#palmGradLeft)" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1.5"/>
+            <path d="M135 120C185 105 235 135 255 180C215 150 175 130 135 120Z" fill="url(#palmGradLeft)" stroke="#ff2a85" stroke-opacity="0.3" stroke-width="1.5"/>
+            <path d="M135 120C85 130 45 165 35 215C65 175 100 145 135 120Z" fill="url(#palmGradLeft)" stroke="#00f0ff" stroke-opacity="0.25" stroke-width="1.5"/>
+            <!-- Secondary Shorter Palm -->
+            <path d="M15 440C22 365 35 300 65 245" stroke="url(#palmGradLeft)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M65 245C35 230 5 240 -10 265C18 252 42 248 65 245Z" fill="url(#palmGradLeft)" stroke="#ff2a85" stroke-opacity="0.25" stroke-width="1"/>
+            <path d="M65 245C95 225 130 235 150 260C120 248 92 246 65 245Z" fill="url(#palmGradLeft)" stroke="#00f0ff" stroke-opacity="0.25" stroke-width="1"/>
+            <path d="M65 245C50 210 20 200 -5 212C22 214 45 226 65 245Z" fill="url(#palmGradLeft)"/>
+        </svg>
+    </div>
+
+    <!-- Right Large Palm Silhouette Cluster -->
+    <div class="fixed bottom-0 -right-6 sm:right-0 opacity-45 pointer-events-none z-0 transform scale-x-[-1]">
+        <svg class="w-48 h-72 sm:w-80 sm:h-[440px]" viewBox="0 0 320 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="palmGradRight" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1a0936"/>
+                    <stop offset="100%" stop-color="#05020a"/>
+                </linearGradient>
+            </defs>
+            <!-- Tall Main Palm -->
+            <path d="M55 440C62 320 85 210 135 120" stroke="url(#palmGradRight)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M55 440C62 320 85 210 135 120" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+            <path d="M135 120C95 95 40 105 10 140C45 120 90 115 135 120Z" fill="url(#palmGradRight)" stroke="#ff2a85" stroke-opacity="0.3" stroke-width="1.5"/>
+            <path d="M135 120C115 65 65 45 25 60C65 62 105 82 135 120Z" fill="url(#palmGradRight)" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1.5"/>
+            <path d="M135 120C165 65 220 65 260 95C215 85 170 90 135 120Z" fill="url(#palmGradRight)" stroke="#ff2a85" stroke-opacity="0.35" stroke-width="1.5"/>
+            <path d="M135 120C185 105 235 135 255 180C215 150 175 130 135 120Z" fill="url(#palmGradRight)" stroke="#00f0ff" stroke-opacity="0.3" stroke-width="1.5"/>
+            <path d="M135 120C85 130 45 165 35 215C65 175 100 145 135 120Z" fill="url(#palmGradRight)" stroke="#ff2a85" stroke-opacity="0.25" stroke-width="1.5"/>
+            <!-- Secondary Shorter Palm -->
+            <path d="M15 440C22 365 35 300 65 245" stroke="url(#palmGradRight)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M65 245C35 230 5 240 -10 265C18 252 42 248 65 245Z" fill="url(#palmGradRight)" stroke="#00f0ff" stroke-opacity="0.25" stroke-width="1"/>
+            <path d="M65 245C95 225 130 235 150 260C120 248 92 246 65 245Z" fill="url(#palmGradRight)" stroke="#ff2a85" stroke-opacity="0.25" stroke-width="1"/>
+            <path d="M65 245C50 210 20 200 -5 212C22 214 45 226 65 245Z" fill="url(#palmGradRight)"/>
+        </svg>
+    </div>
+
+    <!-- Top Navigation Header -->
+    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-miami-pink to-miami-sunset flex items-center justify-center shadow-lg shadow-miami-pink/40">
+                <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight bg-gradient-to-r from-miami-pink via-white to-miami-cyan bg-clip-text text-transparent">
+                    MIAMI SPICE
+                </h1>
+                <p class="text-[11px] uppercase tracking-widest text-miami-cyan/80 font-semibold -mt-1">After Dark Connections</p>
+            </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button id="matchesBtn" class="relative px-3.5 py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center gap-2 text-sm font-semibold">
+                <i class="fa-solid fa-heart text-miami-pink"></i>
+                <span class="hidden sm:inline">Sparks</span>
+                <span id="matchCountBadge" class="bg-miami-pink text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+
+            <button id="openPostModalBtn" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-miami-pink to-miami-purple hover:from-miami-pink/90 hover:to-miami-purple/90 text-white font-bold text-sm shadow-lg shadow-miami-pink/30 transition transform active:scale-95 flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i>
+                <span>Post Ad</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Swipe Deck Area -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-2 w-full max-w-3xl mx-auto">
+        
+        <!-- Instructions Hint -->
+        <div class="text-center mb-4 flex items-center justify-center gap-4 text-xs sm:text-sm text-slate-300 font-medium">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-arrow-left text-rose-500"></i> Swipe or Click Left to Pass</span>
+            <span class="text-white/25">•</span>
+            <span class="flex items-center gap-1.5">Swipe or Click Right to Spice <i class="fa-solid fa-arrow-right text-miami-cyan"></i></span>
+        </div>
+
+        <!-- Deck Row with Flanking Left/Right Arrow Buttons -->
+        <div class="w-full flex items-center justify-center gap-3 sm:gap-7">
+            
+            <!-- Left Arrow Button (Desktop/Tablet flanking button) -->
+            <button id="sideArrowLeft" aria-label="Previous / Pass Left" title="Pass Left (←)"
+                class="hidden sm:flex w-14 h-14 shrink-0 rounded-full bg-miami-card/90 backdrop-blur-md border-2 border-rose-500/50 text-rose-400 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-xl shadow-rose-500/20 items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95 z-20">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- Larger Card Deck Container (with extra padding to accommodate fanned deck) -->
+            <div class="relative w-full max-w-[420px] h-[520px] sm:h-[570px] mx-auto pt-4 pb-6 pl-4 sm:pl-8">
+                <div id="cardDeck" class="relative w-full h-full">
+                    <!-- Cards are dynamically injected here via JS -->
+                </div>
+
+                <!-- Empty State (Shown when all cards are swiped) -->
+                <div id="emptyState" class="hidden w-full h-full rounded-3xl bg-miami-card/85 backdrop-blur-md border border-white/15 p-8 flex flex-col items-center justify-center text-center neon-border">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-miami-pink/20 to-miami-cyan/20 border border-miami-cyan/40 flex items-center justify-center mb-5 animate-pulse">
+                        <i class="fa-solid fa-martini-glass-citrus text-4xl text-miami-cyan"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">You've Seen Everyone!</h2>
+                    <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                        The South Beach night is still young. Reload the deck or drop your own personal ad to heat things up.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full">
+                        <button id="reloadDeckBtn" class="flex-1 py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 font-semibold text-sm transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5 text-miami-cyan"></i> Reload Deck
+                        </button>
+                        <button onclick="openModal()" class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-miami-pink to-miami-sunset font-bold text-sm shadow-lg shadow-miami-pink/30 transition">
+                            <i class="fa-solid fa-plus mr-1.5"></i> Post New Ad
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Arrow Button (Desktop/Tablet flanking button) -->
+            <button id="sideArrowRight" aria-label="Next / Spice Right" title="Spice Right (→)"
+                class="hidden sm:flex w-14 h-14 shrink-0 rounded-full bg-miami-card/90 backdrop-blur-md border-2 border-miami-cyan/60 text-miami-cyan hover:bg-miami-cyan hover:text-miami-dark hover:border-miami-cyan shadow-xl shadow-miami-cyan/25 items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95 z-20">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Bottom Swipe Control Bar (Includes Left/Right Arrows for Mobile & Quick Actions) -->
+        <div id="controlsBar" class="mt-5 flex items-center justify-center gap-4 sm:gap-6">
+            <button id="btnPass" aria-label="Pass Left" title="Pass Left" class="w-16 h-16 rounded-full bg-miami-card border-2 border-rose-500/60 text-rose-500 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-lg shadow-rose-500/20 flex items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <button id="btnRewind" aria-label="Rewind last card" title="Bring back last card" class="w-12 h-12 rounded-full bg-miami-card border border-amber-400/50 text-amber-400 hover:bg-amber-400 hover:text-miami-dark shadow-lg flex items-center justify-center text-lg transition transform hover:scale-110 active:scale-95">
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+
+            <button id="btnLike" aria-label="Spice Right" title="Spice Right" class="w-16 h-16 rounded-full bg-miami-card border-2 border-miami-cyan/60 text-miami-cyan hover:bg-miami-cyan hover:text-miami-dark hover:border-miami-cyan shadow-lg shadow-miami-cyan/25 flex items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-3 text-xs text-slate-500">
+        <span>Miami Spice • Ocean Drive Vibes • Swipe Responsibly</span>
+    </footer>
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toastNotification" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-[-10px]">
+        <div id="toastContent" class="px-5 py-3 rounded-2xl bg-miami-card/95 backdrop-blur-md border border-miami-cyan/50 shadow-2xl flex items-center gap-3 text-sm font-semibold text-white">
+            <i id="toastIcon" class="fa-solid fa-fire text-miami-pink text-lg"></i>
+            <span id="toastMessage">Notification text</span>
+        </div>
+    </div>
+
+    <!-- MODAL: Post a New Personal Ad -->
+    <div id="postAdModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-[#130926] border border-miami-pink/40 shadow-2xl shadow-miami-pink/20 p-6 sm:p-7 max-h-[92vh] overflow-y-auto custom-scroll">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="font-display font-extrabold text-2xl bg-gradient-to-r from-miami-pink to-miami-cyan bg-clip-text text-transparent">
+                        Drop Your Ad
+                    </h2>
+                    <p class="text-xs text-slate-400">Join the Miami Spice nightlife feed</p>
+                </div>
+                <button id="closePostModalBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form id="newAdForm" class="space-y-4">
+                <!-- Name & Age Row -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-miami-cyan mb-1.5">Name *</label>
+                        <input type="text" id="inputName" required maxlength="24" placeholder="e.g. Mateo"
+                            class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 focus:border-miami-pink focus:outline-none text-white placeholder-slate-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-miami-cyan mb-1.5">Age *</label>
+                        <input type="number" id="inputAge" required min="18" max="99" value="25"
+                            class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 focus:border-miami-pink focus:outline-none text-white text-sm">
+                    </div>
+                </div>
+
+                <!-- Height & Gender Row -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-miami-cyan mb-1.5">Height *</label>
+                        <input type="text" id="inputHeight" required maxlength="12" placeholder="e.g. 5'10&quot; or 178cm"
+                            class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 focus:border-miami-pink focus:outline-none text-white placeholder-slate-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-miami-cyan mb-1.5">Gender *</label>
+                        <select id="inputGender" required
+                            class="w-full px-4 py-3 rounded-2xl bg-[#1d1038] border border-white/15 focus:border-miami-pink focus:outline-none text-white text-sm">
+                            <option value="Woman">Woman</option>
+                            <option value="Man">Man</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Looking For -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-miami-cyan mb-1.5">Looking For *</label>
+                    <select id="inputLookingFor" required
+                        class="w-full px-4 py-3 rounded-2xl bg-[#1d1038] border border-white/15 focus:border-miami-pink focus:outline-none text-white text-sm">
+                        <option value="Late Night Salsa & Cocktails">Late Night Salsa & Cocktails</option>
+                        <option value="Something Serious & Romantic">Something Serious & Romantic</option>
+                        <option value="Beach Days & Boat Parties">Beach Days & Boat Parties</option>
+                        <option value="Casual Sparks & Fun">Casual Sparks & Fun</option>
+                        <option value="New Friends & Nightlife Crew">New Friends & Nightlife Crew</option>
+                    </select>
+                </div>
+
+                <!-- Neighborhood / Vibe Tag -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-miami-cyan mb-1.5">Miami Spot / Vibe</label>
+                    <select id="inputNeighborhood"
+                        class="w-full px-4 py-3 rounded-2xl bg-[#1d1038] border border-white/15 focus:border-miami-pink focus:outline-none text-white text-sm">
+                        <option value="South Beach">🌴 South Beach</option>
+                        <option value="Wynwood">🎨 Wynwood</option>
+                        <option value="Brickell">🏙️ Brickell</option>
+                        <option value="Little Havana">💃 Little Havana</option>
+                        <option value="Coconut Grove">⛵ Coconut Grove</option>
+                    </select>
+                </div>
+
+                <!-- Intro Text -->
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-miami-cyan">Your Intro *</label>
+                        <span id="charCount" class="text-[11px] text-slate-400">0/180</span>
+                    </div>
+                    <textarea id="inputIntro" required rows="3" maxlength="180" placeholder="Tell Miami what brings you out tonight..."
+                        class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 focus:border-miami-pink focus:outline-none text-white placeholder-slate-500 text-sm resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-miami-pink via-miami-purple to-miami-cyan text-white font-display font-bold text-base tracking-wide shadow-lg shadow-miami-pink/30 hover:opacity-95 transition transform active:scale-98 mt-2">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Publish to Deck
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Sparks / Liked Profiles Drawer -->
+    <div id="matchesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-[#130926] border border-miami-cyan/40 shadow-2xl shadow-miami-cyan/20 p-6 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-fire text-miami-pink text-xl"></i>
+                    <h2 class="font-display font-extrabold text-xl text-white">Your Miami Sparks</h2>
+                </div>
+                <button id="closeMatchesModalBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="matchesList" class="flex-1 overflow-y-auto custom-scroll space-y-3 pr-1">
+                <!-- Liked cards will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * MIAMI SPICE - Interactive Dating Card Deck Logic
+         * Supports touch/mouse horizontal swiping, button controls, localStorage persistence, and adding new ads.
+         */
+
+        // Curated initial Miami profiles with distinct neon gradient themes
+        const initialProfiles = [
+            {
+                id: 'p1',
+                name: 'Valeria',
+                age: 26,
+                height: "5'6\"",
+                gender: 'Woman',
+                lookingFor: 'Late Night Salsa & Cocktails',
+                neighborhood: 'Little Havana',
+                intro: 'Architect by day, salsa dancer by midnight. Looking for someone who knows where the best mojitos in Calle Ocho are hiding.',
+                gradient: 'from-pink-600 via-purple-800 to-indigo-950',
+                accent: '#ff2a85',
+                icon: 'fa-martini-glass-citrus'
+            },
+            {
+                id: 'p2',
+                name: 'Mateo',
+                age: 29,
+                height: "6'1\"",
+                gender: 'Man',
+                lookingFor: 'Beach Days & Boat Parties',
+                neighborhood: 'Brickell',
+                intro: 'Yacht charter captain who loves midnight drives down Ocean Drive with synthwave on full blast. Let’s catch the sunrise at South Pointe.',
+                gradient: 'from-cyan-600 via-blue-900 to-slate-950',
+                accent: '#00f0ff',
+                icon: 'fa-anchor'
+            },
+            {
+                id: 'p3',
+                name: 'Zara',
+                age: 24,
+                height: "5'8\"",
+                gender: 'Non-Binary',
+                lookingFor: 'New Friends & Nightlife Crew',
+                neighborhood: 'Wynwood',
+                intro: 'Mural artist & vinyl DJ spinning house tracks in Wynwood. Swipe right if you appreciate neon lights, street tacos, and spontaneous adventures.',
+                gradient: 'from-fuchsia-600 via-violet-900 to-purple-950',
+                accent: '#e040fb',
+                icon: 'fa-compact-disc'
+            },
+            {
+                id: 'p4',
+                name: 'Dante',
+                age: 31,
+                height: "5'11\"",
+                gender: 'Man',
+                lookingFor: 'Something Serious & Romantic',
+                neighborhood: 'Coconut Grove',
+                intro: 'Chef specializing in Floribbean fusion. I’ll cook you a three-course dinner if you bring good conversation and a love for classic convertibles.',
+                gradient: 'from-orange-500 via-rose-800 to-purple-950',
+                accent: '#ff7b00',
+                icon: 'fa-utensils'
+            },
+            {
+                id: 'p5',
+                name: 'Camila',
+                age: 27,
+                height: "5'5\"",
+                gender: 'Woman',
+                lookingFor: 'Casual Sparks & Fun',
+                neighborhood: 'South Beach',
+                intro: 'Marine biologist saving coral reefs during the day and tearing up rooftop lounges at night. Bonus points if you can rollerblade!',
+                gradient: 'from-teal-500 via-emerald-900 to-slate-950',
+                accent: '#00f0ff',
+                icon: 'fa-water'
+            }
+        ];
+
+        // Visual themes for user-created ads
+        const cardThemes = [
+            { gradient: 'from-pink-600 via-rose-900 to-indigo-950', accent: '#ff2a85', icon: 'fa-fire-flame-curved' },
+            { gradient: 'from-cyan-500 via-indigo-900 to-slate-950', accent: '#00f0ff', icon: 'fa-bolt' },
+            { gradient: 'from-purple-600 via-fuchsia-900 to-slate-950', accent: '#e040fb', icon: 'fa-moon' },
+            { gradient: 'from-amber-500 via-pink-800 to-purple-950', accent: '#ff9e00', icon: 'fa-sun' }
+        ];
+
+        // App State
+        let allProfiles = [];
+        let deckQueue = [];
+        let swipedHistory = [];
+        let likedProfiles = [];
+
+        // DOM Elements
+        const cardDeckEl = document.getElementById('cardDeck');
+        const emptyStateEl = document.getElementById('emptyState');
+        const controlsBarEl = document.getElementById('controlsBar');
+        const sideArrowLeft = document.getElementById('sideArrowLeft');
+        const sideArrowRight = document.getElementById('sideArrowRight');
+        const matchCountBadge = document.getElementById('matchCountBadge');
+
+        // Initialize Application
+        function initApp() {
+            try {
+                const savedCustom = JSON.parse(localStorage.getItem('miamiSpice_customAds')) || [];
+                const savedLikes = JSON.parse(localStorage.getItem('miamiSpice_likes')) || [];
+                allProfiles = [...savedCustom, ...initialProfiles];
+                likedProfiles = savedLikes;
+            } catch (e) {
+                allProfiles = [...initialProfiles];
+                likedProfiles = [];
+            }
+
+            deckQueue = [...allProfiles];
+            updateMatchBadge();
+            renderDeck();
+        }
+
+        // Render the visible stack of cards (up to 4 cards so it clearly looks like a physical deck)
+        function renderDeck() {
+            cardDeckEl.innerHTML = '';
+
+            if (deckQueue.length === 0) {
+                cardDeckEl.classList.add('hidden');
+                emptyStateEl.classList.remove('hidden');
+                controlsBarEl.classList.add('opacity-40', 'pointer-events-none');
+                sideArrowLeft.classList.add('opacity-30', 'pointer-events-none');
+                sideArrowRight.classList.add('opacity-30', 'pointer-events-none');
+                return;
+            }
+
+            cardDeckEl.classList.remove('hidden');
+            emptyStateEl.classList.add('hidden');
+            controlsBarEl.classList.remove('opacity-40', 'pointer-events-none');
+            sideArrowLeft.classList.remove('opacity-30', 'pointer-events-none');
+            sideArrowRight.classList.remove('opacity-30', 'pointer-events-none');
+
+            // Render up to 4 cards in reverse order so index 0 is on top
+            const visibleCards = deckQueue.slice(0, 4).reverse();
+
+            visibleCards.forEach((profile, reverseIdx) => {
+                const actualIndex = visibleCards.length - 1 - reverseIdx;
+                const cardEl = createCardElement(profile, actualIndex);
+                cardDeckEl.appendChild(cardEl);
+
+                // Only attach swipe gestures to the topmost card
+                if (actualIndex === 0) {
+                    attachSwipeListeners(cardEl, profile);
+                }
+            });
+        }
+
+        // Build individual card HTML
+        function createCardElement(profile, stackIndex) {
+            const card = document.createElement('div');
+            card.className = 'swipe-card overflow-hidden flex flex-col justify-between select-none';
+            card.dataset.id = profile.id;
+
+            // Fanned Playing-Card Hand Stack Effect (Top card forward/tilted right, underlying cards fan up & left)
+            const fanOffsets = [
+                { x: 18, y: 14, rot: 7, scale: 1 },       // Top card (front right)
+                { x: -2, y: 5, rot: 2, scale: 0.98 },     // 2nd card
+                { x: -22, y: -4, rot: -3.5, scale: 0.96 }, // 3rd card
+                { x: -40, y: -10, rot: -9, scale: 0.94 }   // 4th card (back left, nearly upright)
+            ];
+            const pose = fanOffsets[stackIndex] || fanOffsets[3];
+            const brightness = 1 - stackIndex * 0.14;
+
+            card.style.transformOrigin = 'bottom left';
+            card.style.transform = `translate(${pose.x}px, ${pose.y}px) scale(${pose.scale}) rotate(${pose.rot}deg)`;
+            card.style.filter = `brightness(${brightness})`;
+            card.style.zIndex = 40 - stackIndex;
+
+            // Gender Icon helper
+            let genderIcon = 'fa-venus-mars';
+            if (profile.gender === 'Woman') genderIcon = 'fa-venus';
+            else if (profile.gender === 'Man') genderIcon = 'fa-mars';
+            else if (profile.gender === 'Non-Binary') genderIcon = 'fa-transgender';
+
+            card.innerHTML = `
+                <!-- Swipe Stamp Overlays -->
+                <div class="stamp-like pointer-events-none absolute top-8 left-7 z-30 border-4 border-miami-cyan text-miami-cyan font-display font-black text-3xl sm:text-4xl px-4 py-1 rounded-xl transform -rotate-12 opacity-0 tracking-widest shadow-lg">
+                    SPICY 🔥
+                </div>
+                <div class="stamp-pass pointer-events-none absolute top-8 right-7 z-30 border-4 border-rose-500 text-rose-500 font-display font-black text-3xl sm:text-4xl px-4 py-1 rounded-xl transform rotate-12 opacity-0 tracking-widest shadow-lg">
+                    PASS ✖
+                </div>
+
+                <!-- Top Neon Banner Art -->
+                <div class="relative h-48 sm:h-56 w-full bg-gradient-to-br ${profile.gradient} p-6 flex flex-col justify-between overflow-hidden">
+                    <!-- Decorative Glow Circle -->
+                    <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-white/10 blur-xl"></div>
+                    <div class="absolute left-1/2 bottom-0 transform -translate-x-1/2 translate-y-1/2 w-28 h-28 rounded-full bg-miami-dark/70 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl">
+                        <i class="fa-solid ${profile.icon || 'fa-fire'} text-4xl" style="color: ${profile.accent || '#ff2a85'}"></i>
+                    </div>
+
+                    <!-- Top Pills: Neighborhood & Card Counter -->
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-miami-pink"></i> ${escapeHTML(profile.neighborhood || 'Miami')}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            ${profile.isNew ? `<span class="px-2.5 py-1 rounded-full bg-miami-cyan text-miami-dark font-extrabold text-[10px] uppercase tracking-wider shadow">Just Posted</span>` : ''}
+                            <span class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-[11px] font-bold text-slate-300">
+                                ${deckQueue.length} in deck
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Content Body -->
+                <div class="flex-1 pt-16 px-6 sm:px-8 pb-6 flex flex-col justify-between bg-gradient-to-b from-transparent to-[#090414]/95">
+                    <div>
+                        <!-- Name & Age -->
+                        <div class="text-center mb-3.5">
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+                                ${escapeHTML(profile.name)}<span class="font-normal text-miami-cyan ml-2.5">${escapeHTML(String(profile.age))}</span>
+                            </h2>
+                        </div>
+
+                        <!-- Attributes Pills (Height & Gender) -->
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
+                                <i class="fa-solid fa-ruler-vertical text-miami-cyan"></i> ${escapeHTML(profile.height)}
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
+                                <i class="fa-solid ${genderIcon} text-miami-pink"></i> ${escapeHTML(profile.gender)}
+                            </span>
+                        </div>
+
+                        <!-- Looking For Highlight Box -->
+                        <div class="mb-4 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-miami-pink/15 to-miami-cyan/15 border border-miami-pink/35 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-miami-cyan font-bold block mb-0.5">Looking For</span>
+                            <span class="text-sm sm:text-base font-semibold text-white">${escapeHTML(profile.lookingFor)}</span>
+                        </div>
+
+                        <!-- Intro Bio -->
+                        <div class="max-h-28 overflow-y-auto custom-scroll pr-1">
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed text-center italic">
+                                "${escapeHTML(profile.intro)}"
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Subtle Footer Hint -->
+                    <div class="pt-3 text-center">
+                        <span class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Drag card or click arrows</span>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Drag & Swipe Physics for Mouse and Touch
+        function attachSwipeListeners(cardEl, profile) {
+            let startX = 0;
+            let startY = 0;
+            let currentX = 0;
+            let isDragging = false;
+
+            const likeStamp = cardEl.querySelector('.stamp-like');
+            const passStamp = cardEl.querySelector('.stamp-pass');
+
+            const onStart = (clientX, clientY) => {
+                isDragging = true;
+                startX = clientX;
+                startY = clientY;
+                cardEl.classList.add('dragging');
+            };
+
+            const onMove = (clientX, clientY) => {
+                if (!isDragging) return;
+                currentX = clientX - startX;
+                const currentY = (clientY - startY) * 0.25; // slight vertical follow
+                const rotate = 7 + currentX * 0.06;
+
+                cardEl.style.transform = `translate(${18 + currentX}px, ${14 + currentY}px) rotate(${rotate}deg)`;
+
+                // Opacity of stamps based on drag distance
+                const threshold = 90;
+                if (currentX > 0) {
+                    likeStamp.style.opacity = Math.min(currentX / threshold, 1);
+                    passStamp.style.opacity = 0;
+                } else {
+                    passStamp.style.opacity = Math.min(Math.abs(currentX) / threshold, 1);
+                    likeStamp.style.opacity = 0;
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                cardEl.classList.remove('dragging');
+
+                const swipeThreshold = 105;
+                if (currentX > swipeThreshold) {
+                    completeSwipe('right', cardEl, profile);
+                } else if (currentX < -swipeThreshold) {
+                    completeSwipe('left', cardEl, profile);
+                } else {
+                    // Snap back to fanned top-card position
+                    cardEl.style.transform = 'translate(18px, 14px) scale(1) rotate(7deg)';
+                    likeStamp.style.opacity = 0;
+                    passStamp.style.opacity = 0;
+                }
+                currentX = 0;
+            };
+
+            // Mouse Events
+            cardEl.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) onMove(e.clientX, e.clientY);
+            });
+            window.addEventListener('mouseup', () => {
+                if (isDragging) onEnd();
+            });
+
+            // Touch Events
+            cardEl.addEventListener('touchstart', (e) => {
+                const touch = e.touches[0];
+                onStart(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            cardEl.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const touch = e.touches[0];
+                onMove(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            cardEl.addEventListener('touchend', onEnd);
+        }
+
+        // Execute Swipe Animation & State Update
+        function completeSwipe(direction, cardEl, profile) {
+            const flyOutX = direction === 'right' ? window.innerWidth + 200 : -window.innerWidth - 200;
+            const rotate = direction === 'right' ? 28 : -28;
+
+            // Show stamp clearly during flyout
+            const stamp = cardEl.querySelector(direction === 'right' ? '.stamp-like' : '.stamp-pass');
+            if (stamp) stamp.style.opacity = 1;
+
+            cardEl.style.transition = 'transform 0.4s ease-out, opacity 0.35s ease-out';
+            cardEl.style.transform = `translate(${flyOutX}px, 40px) rotate(${rotate}deg)`;
+            cardEl.style.opacity = '0';
+
+            // Update queues
+            const swipedItem = deckQueue.shift();
+            if (swipedItem) {
+                swipedHistory.push({ profile: swipedItem, direction });
+            }
+
+            if (direction === 'right') {
+                handleLike(profile);
+            } else {
+                showToast(`Passed on ${profile.name}`, 'fa-xmark text-rose-500');
+            }
+
+            setTimeout(() => {
+                renderDeck();
+            }, 260);
+        }
+
+        // Trigger swipe from bottom buttons
+        function triggerButtonSwipe(direction) {
+            if (deckQueue.length === 0) return;
+            const topCard = cardDeckEl.querySelector('.swipe-card:last-child');
+            const topProfile = deckQueue[0];
+            if (topCard && topProfile) {
+                completeSwipe(direction, topCard, topProfile);
+            }
+        }
+
+        // Handle Liked Profile
+        function handleLike(profile) {
+            const alreadyLiked = likedProfiles.some(p => p.id === profile.id);
+            if (!alreadyLiked) {
+                likedProfiles.unshift(profile);
+                try {
+                    localStorage.setItem('miamiSpice_likes', JSON.stringify(likedProfiles));
+                } catch (e) {}
+                updateMatchBadge();
+            }
+            showToast(`🔥 You sent a Spark to ${profile.name}!`, 'fa-fire text-miami-cyan');
+        }
+
+        // Rewind Last Swiped Card
+        function rewindLastCard() {
+            if (swipedHistory.length === 0) {
+                showToast('Nothing to rewind yet!', 'fa-circle-info text-amber-400');
+                return;
+            }
+            const lastAction = swipedHistory.pop();
+            deckQueue.unshift(lastAction.profile);
+            renderDeck();
+            showToast(`Brought back ${lastAction.profile.name}`, 'fa-rotate-left text-amber-400');
+        }
+
+        // Update Sparks Counter
+        function updateMatchBadge() {
+            matchCountBadge.textContent = likedProfiles.length;
+        }
+
+        // Render Liked Profiles inside Sparks Modal
+        function renderMatchesModal() {
+            const listEl = document.getElementById('matchesList');
+            if (likedProfiles.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 text-slate-400">
+                        <i class="fa-regular fa-heart text-4xl mb-3 text-miami-pink/50"></i>
+                        <p class="text-sm font-medium">No sparks yet! Swipe right on someone who catches your eye.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = likedProfiles.map(p => `
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${p.gradient} flex items-center justify-center shrink-0 border border-white/15">
+                            <i class="fa-solid ${p.icon || 'fa-fire'} text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-white text-base">${escapeHTML(p.name)}, <span class="text-miami-cyan font-normal">${escapeHTML(String(p.age))}</span></h4>
+                            <p class="text-xs text-slate-300">${escapeHTML(p.height)} • ${escapeHTML(p.gender)} • ${escapeHTML(p.lookingFor)}</p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-miami-pink/20 border border-miami-pink/40 text-miami-pink text-xs font-bold shrink-0">
+                        Sparked
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Toast Feedback Helper
+        let toastTimeout;
+        function showToast(message, iconClass) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            msgEl.textContent = message;
+            iconEl.className = `fa-solid ${iconClass} text-lg`;
+
+            toast.classList.remove('opacity-0', 'translate-y-[-10px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+            }, 2200);
+        }
+
+        // XSS Prevention Utility
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Modal Open/Close Handlers
+        const postAdModal = document.getElementById('postAdModal');
+        const matchesModal = document.getElementById('matchesModal');
+
+        function openModal() {
+            postAdModal.classList.remove('hidden');
+            postAdModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            postAdModal.classList.add('hidden');
+            postAdModal.classList.remove('flex');
+        }
+
+        document.getElementById('openPostModalBtn').addEventListener('click', openModal);
+        document.getElementById('closePostModalBtn').addEventListener('click', closeModal);
+
+        document.getElementById('matchesBtn').addEventListener('click', () => {
+            renderMatchesModal();
+            matchesModal.classList.remove('hidden');
+            matchesModal.classList.add('flex');
+        });
+
+        document.getElementById('closeMatchesModalBtn').addEventListener('click', () => {
+            matchesModal.classList.add('hidden');
+            matchesModal.classList.remove('flex');
+        });
+
+        // Close modals when clicking backdrop
+        [postAdModal, matchesModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+        });
+
+        // Character counter for Intro textarea
+        const inputIntro = document.getElementById('inputIntro');
+        const charCount = document.getElementById('charCount');
+        inputIntro.addEventListener('input', () => {
+            charCount.textContent = `${inputIntro.value.length}/180`;
+        });
+
+        // Handle New Ad Submission
+        document.getElementById('newAdForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('inputName').value.trim();
+            const age = parseInt(document.getElementById('inputAge').value, 10) || 25;
+            const height = document.getElementById('inputHeight').value.trim();
+            const gender = document.getElementById('inputGender').value;
+            const lookingFor = document.getElementById('inputLookingFor').value;
+            const neighborhood = document.getElementById('inputNeighborhood').value;
+            const intro = document.getElementById('inputIntro').value.trim();
+
+            if (!name || !height || !intro) return;
+
+            const randomTheme = cardThemes[Math.floor(Math.random() * cardThemes.length)];
+
+            const newProfile = {
+                id: 'custom_' + Date.now(),
+                name,
+                age,
+                height,
+                gender,
+                lookingFor,
+                neighborhood,
+                intro,
+                gradient: randomTheme.gradient,
+                accent: randomTheme.accent,
+                icon: randomTheme.icon,
+                isNew: true
+            };
+
+            // Add to top of deck and save to localStorage
+            allProfiles.unshift(newProfile);
+            deckQueue.unshift(newProfile);
+
+            try {
+                const existingCustom = JSON.parse(localStorage.getItem('miamiSpice_customAds')) || [];
+                existingCustom.unshift(newProfile);
+                localStorage.setItem('miamiSpice_customAds', JSON.stringify(existingCustom));
+            } catch (err) {}
+
+            // Reset form & close modal
+            e.target.reset();
+            charCount.textContent = '0/180';
+            closeModal();
+            renderDeck();
+            showToast(`✨ ${name}'s ad is now live on the deck!`, 'fa-sparkles text-miami-pink');
+        });
+
+        // Control Buttons & Keyboard Arrow Support
+        document.getElementById('btnPass').addEventListener('click', () => triggerButtonSwipe('left'));
+        document.getElementById('btnLike').addEventListener('click', () => triggerButtonSwipe('right'));
+        document.getElementById('sideArrowLeft').addEventListener('click', () => triggerButtonSwipe('left'));
+        document.getElementById('sideArrowRight').addEventListener('click', () => triggerButtonSwipe('right'));
+        document.getElementById('btnRewind').addEventListener('click', rewindLastCard);
+        document.getElementById('reloadDeckBtn').addEventListener('click', () => {
+            deckQueue = [...allProfiles];
+            swipedHistory = [];
+            renderDeck();
+            showToast('Deck reloaded for another round!', 'fa-rotate-right text-miami-cyan');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!postAdModal.classList.contains('hidden') || !matchesModal.classList.contains('hidden')) return;
+            if (e.key === 'ArrowLeft') triggerButtonSwipe('left');
+            if (e.key === 'ArrowRight') triggerButtonSwipe('right');
+        });
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
