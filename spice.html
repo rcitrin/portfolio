@@ -6,10 +6,10 @@
     <title>Miami Spice - Nightlife Dating</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <!-- Google Fonts: Outfit, Plus Jakarta Sans & Spicy Script/Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -78,6 +78,14 @@
 
         .neon-border {
             box-shadow: 0 0 20px rgba(255, 42, 133, 0.25), inset 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        .spicy-logo-text {
+            font-family: 'Syne', 'Outfit', sans-serif;
+            background: linear-gradient(90deg, #ff2a85 0%, #ff7b00 45%, #ffd000 75%, #00f0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255, 42, 133, 0.65));
         }
 
         /* Card Stack Styling */
@@ -182,25 +190,87 @@
     </div>
 
     <!-- Top Navigation Header -->
-    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-        <!-- Brand Logo -->
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-miami-pink to-miami-sunset flex items-center justify-center shadow-lg shadow-miami-pink/40">
-                <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-3 pb-2 flex items-center justify-between">
+        <!-- Custom Miami Skyline & Sunset Logo -->
+        <div class="flex flex-col items-center select-none group">
+            <!-- Sunset Circle + Layered Skyline & Palms SVG -->
+            <div class="relative w-36 sm:w-44 h-16 sm:h-20 flex items-end justify-center overflow-visible">
+                <svg class="w-full h-full overflow-visible drop-shadow-[0_0_14px_rgba(255,42,133,0.45)]" viewBox="0 0 220 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Vibrant Miami Sunset Gradient -->
+                        <linearGradient id="miamiSunsetGrad" x1="110" y1="8" x2="110" y2="85" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffd000"/>
+                            <stop offset="38%" stop-color="#ff7b00"/>
+                            <stop offset="72%" stop-color="#ff2a85"/>
+                            <stop offset="100%" stop-color="#7209b7"/>
+                        </linearGradient>
+                        <!-- Sunset Scanline Stripes -->
+                        <clipPath id="sunClip">
+                            <circle cx="110" cy="56" r="42"/>
+                        </clipPath>
+                    </defs>
+
+                    <!-- Sunset Disc with Retro Stripes -->
+                    <g clip-path="url(#sunClip)">
+                        <circle cx="110" cy="56" r="42" fill="url(#miamiSunsetGrad)"/>
+                        <rect x="60" y="64" width="100" height="2.5" fill="#090414" opacity="0.55"/>
+                        <rect x="60" y="71" width="100" height="3.5" fill="#090414" opacity="0.7"/>
+                        <rect x="60" y="79" width="100" height="4.5" fill="#090414" opacity="0.85"/>
+                    </g>
+
+                    <!-- Back Layer Skyscrapers (Deep Indigo/Teal Silhouette) -->
+                    <path d="M48 84V56H56V46H63V62H68V36H76V58H83V40H92V55H98V26H107V52H113V33H121V48H128V29H138V56H145V42H153V60H160V38H168V64H174V52H180V84H48Z" fill="#1e2952"/>
+
+                    <!-- Front Layer Skyscrapers (Dark Midnight Navy) -->
+                    <path d="M36 84V74H46V64H54V68H61V52H69V62H75V47H84V66H91V54H99V43H105V58H112V49H122V65H129V45H139V63H147V53H155V69H164V61H173V73H185V84H36Z" fill="#070312"/>
+
+                    <!-- Left Palm Trees -->
+                    <path d="M32 84C33 74 36 66 40 59" stroke="#070312" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M40 59C34 56 28 57 24 61C29 59 34 59 40 59Z" fill="#070312"/>
+                    <path d="M40 59C37 53 31 51 26 53C31 53 36 55 40 59Z" fill="#070312"/>
+                    <path d="M40 59C44 53 50 53 54 57C49 56 44 56 40 59Z" fill="#070312"/>
+                    <path d="M40 59C46 58 51 61 53 66C49 62 44 60 40 59Z" fill="#070312"/>
+
+                    <path d="M22 84C23 77 25 71 28 66" stroke="#070312" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M28 66C23 64 18 65 15 68C19 66 23 66 28 66Z" fill="#070312"/>
+                    <path d="M28 66C32 63 37 64 40 67C36 66 32 65 28 66Z" fill="#070312"/>
+
+                    <!-- Right Palm Trees -->
+                    <path d="M188 84C187 74 184 66 180 59" stroke="#070312" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M180 59C186 56 192 57 196 61C191 59 186 59 180 59Z" fill="#070312"/>
+                    <path d="M180 59C183 53 189 51 194 53C189 53 184 55 180 59Z" fill="#070312"/>
+                    <path d="M180 59C176 53 170 53 166 57C171 56 176 56 180 59Z" fill="#070312"/>
+                    <path d="M180 59C174 58 169 61 167 66C171 62 176 60 180 59Z" fill="#070312"/>
+
+                    <path d="M198 84C197 77 195 71 192 66" stroke="#070312" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M192 66C197 64 202 65 205 68C201 66 197 66 192 66Z" fill="#070312"/>
+                    <path d="M192 66C188 63 183 64 180 67C184 66 188 65 192 66Z" fill="#070312"/>
+
+                    <!-- Ground Base Bar -->
+                    <path d="M14 84C22 80 35 81 48 82H172C185 81 198 80 206 84H14Z" fill="#070312"/>
+                    <line x1="12" y1="84.5" x2="208" y2="84.5" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
             </div>
-            <div>
-                <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight bg-gradient-to-r from-miami-pink via-white to-miami-cyan bg-clip-text text-transparent">
-                    MIAMI SPICE
-                </h1>
-                <p class="text-[11px] uppercase tracking-widest text-miami-cyan/80 font-semibold -mt-1">After Dark Connections</p>
+
+            <!-- — M I A M I — + SPICE Lockup -->
+            <div class="flex flex-col items-center -mt-1">
+                <div class="flex items-center gap-2 text-[10px] sm:text-xs font-display font-extrabold tracking-[0.38em] text-miami-cyan/95">
+                    <span class="w-4 sm:w-6 h-[1.5px] bg-miami-cyan/80 rounded-full"></span>
+                    <span>MIAMI</span>
+                    <span class="w-4 sm:w-6 h-[1.5px] bg-miami-cyan/80 rounded-full"></span>
+                </div>
+                <div class="flex items-center gap-1 -mt-0.5">
+                    <span class="spicy-logo-text font-black text-xl sm:text-2xl tracking-wider uppercase italic">SPICE</span>
+                    <i class="fa-solid fa-pepper-hot text-miami-pink text-sm sm:text-base drop-shadow-[0_0_8px_rgba(255,42,133,0.9)] transform -rotate-12"></i>
+                </div>
             </div>
         </div>
 
         <!-- Header Actions -->
         <div class="flex items-center gap-2 sm:gap-3">
             <button id="matchesBtn" class="relative px-3.5 py-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center gap-2 text-sm font-semibold">
-                <i class="fa-solid fa-heart text-miami-pink"></i>
-                <span class="hidden sm:inline">Sparks</span>
+                <i class="fa-solid fa-pepper-hot text-miami-pink"></i>
+                <span class="hidden sm:inline">Spices</span>
                 <span id="matchCountBadge" class="bg-miami-pink text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
             </button>
 
@@ -212,26 +282,30 @@
     </header>
 
     <!-- Main Swipe Deck Area -->
-    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-2 w-full max-w-3xl mx-auto">
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-2 w-full max-w-3xl mx-auto">
         
         <!-- Instructions Hint -->
-        <div class="text-center mb-4 flex items-center justify-center gap-4 text-xs sm:text-sm text-slate-300 font-medium">
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-arrow-left text-rose-500"></i> Swipe or Click Left to Pass</span>
+        <div class="text-center mb-3 flex items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-slate-300 font-medium">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-arrow-left text-rose-500"></i> Pass Left</span>
             <span class="text-white/25">•</span>
-            <span class="flex items-center gap-1.5">Swipe or Click Right to Spice <i class="fa-solid fa-arrow-right text-miami-cyan"></i></span>
+            <button id="btnRewind" title="Bring back last card" class="text-amber-400 hover:text-amber-300 transition flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-rotate-left"></i> Rewind
+            </button>
+            <span class="text-white/25">•</span>
+            <span class="flex items-center gap-1.5">Spice Right <i class="fa-solid fa-arrow-right text-miami-cyan"></i></span>
         </div>
 
-        <!-- Deck Row with Flanking Left/Right Arrow Buttons -->
-        <div class="w-full flex items-center justify-center gap-3 sm:gap-7">
+        <!-- Deck Row with Flanking Left/Right Arrow Buttons (Visible on all screen sizes) -->
+        <div class="w-full flex items-center justify-center gap-1.5 sm:gap-7">
             
-            <!-- Left Arrow Button (Desktop/Tablet flanking button) -->
-            <button id="sideArrowLeft" aria-label="Previous / Pass Left" title="Pass Left (←)"
-                class="hidden sm:flex w-14 h-14 shrink-0 rounded-full bg-miami-card/90 backdrop-blur-md border-2 border-rose-500/50 text-rose-400 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-xl shadow-rose-500/20 items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95 z-20">
+            <!-- Left Arrow Button -->
+            <button id="sideArrowLeft" aria-label="Pass Left" title="Pass Left (←)"
+                class="flex w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-full bg-miami-card/90 backdrop-blur-md border-2 border-rose-500/50 text-rose-400 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-xl shadow-rose-500/20 items-center justify-center text-lg sm:text-2xl transition transform hover:scale-110 active:scale-95 z-20">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
 
             <!-- Larger Card Deck Container (with extra padding to accommodate fanned deck) -->
-            <div class="relative w-full max-w-[420px] h-[520px] sm:h-[570px] mx-auto pt-4 pb-6 pl-4 sm:pl-8">
+            <div class="relative w-full max-w-[420px] h-[510px] sm:h-[570px] mx-auto pt-4 pb-6 pl-4 sm:pl-8">
                 <div id="cardDeck" class="relative w-full h-full">
                     <!-- Cards are dynamically injected here via JS -->
                 </div>
@@ -256,25 +330,10 @@
                 </div>
             </div>
 
-            <!-- Right Arrow Button (Desktop/Tablet flanking button) -->
-            <button id="sideArrowRight" aria-label="Next / Spice Right" title="Spice Right (→)"
-                class="hidden sm:flex w-14 h-14 shrink-0 rounded-full bg-miami-card/90 backdrop-blur-md border-2 border-miami-cyan/60 text-miami-cyan hover:bg-miami-cyan hover:text-miami-dark hover:border-miami-cyan shadow-xl shadow-miami-cyan/25 items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95 z-20">
+            <!-- Right Arrow Button -->
+            <button id="sideArrowRight" aria-label="Spice Right" title="Spice Right (→)"
+                class="flex w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-full bg-miami-card/90 backdrop-blur-md border-2 border-miami-cyan/60 text-miami-cyan hover:bg-miami-cyan hover:text-miami-dark hover:border-miami-cyan shadow-xl shadow-miami-cyan/25 items-center justify-center text-lg sm:text-2xl transition transform hover:scale-110 active:scale-95 z-20">
                 <i class="fa-solid fa-chevron-right"></i>
-            </button>
-        </div>
-
-        <!-- Bottom Swipe Control Bar (Includes Left/Right Arrows for Mobile & Quick Actions) -->
-        <div id="controlsBar" class="mt-5 flex items-center justify-center gap-4 sm:gap-6">
-            <button id="btnPass" aria-label="Pass Left" title="Pass Left" class="w-16 h-16 rounded-full bg-miami-card border-2 border-rose-500/60 text-rose-500 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-lg shadow-rose-500/20 flex items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95">
-                <i class="fa-solid fa-arrow-left"></i>
-            </button>
-
-            <button id="btnRewind" aria-label="Rewind last card" title="Bring back last card" class="w-12 h-12 rounded-full bg-miami-card border border-amber-400/50 text-amber-400 hover:bg-amber-400 hover:text-miami-dark shadow-lg flex items-center justify-center text-lg transition transform hover:scale-110 active:scale-95">
-                <i class="fa-solid fa-rotate-left"></i>
-            </button>
-
-            <button id="btnLike" aria-label="Spice Right" title="Spice Right" class="w-16 h-16 rounded-full bg-miami-card border-2 border-miami-cyan/60 text-miami-cyan hover:bg-miami-cyan hover:text-miami-dark hover:border-miami-cyan shadow-lg shadow-miami-cyan/25 flex items-center justify-center text-2xl transition transform hover:scale-110 active:scale-95">
-                <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </main>
@@ -351,7 +410,7 @@
                         <option value="Late Night Salsa & Cocktails">Late Night Salsa & Cocktails</option>
                         <option value="Something Serious & Romantic">Something Serious & Romantic</option>
                         <option value="Beach Days & Boat Parties">Beach Days & Boat Parties</option>
-                        <option value="Casual Sparks & Fun">Casual Sparks & Fun</option>
+                        <option value="Casual Spices & Fun">Casual Spices & Fun</option>
                         <option value="New Friends & Nightlife Crew">New Friends & Nightlife Crew</option>
                     </select>
                 </div>
@@ -380,21 +439,21 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit"
-                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-miami-pink via-miami-purple to-miami-cyan text-white font-display font-bold text-base tracking-wide shadow-lg shadow-miami-pink/30 hover:opacity-95 transition transform active:scale-98 mt-2">
-                    <i class="fa-solid fa-paper-plane mr-2"></i> Publish to Deck
+                <button type="submit" id="submitAdBtn"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-miami-pink via-miami-purple to-miami-cyan text-white font-display font-bold text-base tracking-wide shadow-lg shadow-miami-pink/30 hover:opacity-95 transition transform active:scale-98 mt-2 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-fire"></i> <span>Publish to Miami Spice</span>
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: Sparks / Liked Profiles Drawer -->
+    <!-- MODAL: Spices / Liked Profiles Drawer -->
     <div id="matchesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="relative w-full max-w-md rounded-3xl bg-[#130926] border border-miami-cyan/40 shadow-2xl shadow-miami-cyan/20 p-6 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-fire text-miami-pink text-xl"></i>
-                    <h2 class="font-display font-extrabold text-xl text-white">Your Miami Sparks</h2>
+                    <i class="fa-solid fa-pepper-hot text-miami-pink text-xl"></i>
+                    <h2 class="font-display font-extrabold text-xl text-white">Your Miami Spices</h2>
                 </div>
                 <button id="closeMatchesModalBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
                     <i class="fa-solid fa-xmark"></i>
@@ -473,7 +532,7 @@
                 age: 27,
                 height: "5'5\"",
                 gender: 'Woman',
-                lookingFor: 'Casual Sparks & Fun',
+                lookingFor: 'Casual Spices & Fun',
                 neighborhood: 'South Beach',
                 intro: 'Marine biologist saving coral reefs during the day and tearing up rooftop lounges at night. Bonus points if you can rollerblade!',
                 gradient: 'from-teal-500 via-emerald-900 to-slate-950',
@@ -499,10 +558,14 @@
         // DOM Elements
         const cardDeckEl = document.getElementById('cardDeck');
         const emptyStateEl = document.getElementById('emptyState');
-        const controlsBarEl = document.getElementById('controlsBar');
         const sideArrowLeft = document.getElementById('sideArrowLeft');
         const sideArrowRight = document.getElementById('sideArrowRight');
         const matchCountBadge = document.getElementById('matchCountBadge');
+
+        // Resolve local portrait path in /images folder (e.g., images/p1.png)
+        function getProfileImagePath(profile) {
+            return profile.image || `images/${profile.id}.png`;
+        }
 
         // Initialize Application
         function initApp() {
@@ -528,7 +591,6 @@
             if (deckQueue.length === 0) {
                 cardDeckEl.classList.add('hidden');
                 emptyStateEl.classList.remove('hidden');
-                controlsBarEl.classList.add('opacity-40', 'pointer-events-none');
                 sideArrowLeft.classList.add('opacity-30', 'pointer-events-none');
                 sideArrowRight.classList.add('opacity-30', 'pointer-events-none');
                 return;
@@ -536,7 +598,6 @@
 
             cardDeckEl.classList.remove('hidden');
             emptyStateEl.classList.add('hidden');
-            controlsBarEl.classList.remove('opacity-40', 'pointer-events-none');
             sideArrowLeft.classList.remove('opacity-30', 'pointer-events-none');
             sideArrowRight.classList.remove('opacity-30', 'pointer-events-none');
 
@@ -582,31 +643,42 @@
             else if (profile.gender === 'Man') genderIcon = 'fa-mars';
             else if (profile.gender === 'Non-Binary') genderIcon = 'fa-transgender';
 
+            const photoPath = getProfileImagePath(profile);
+
             card.innerHTML = `
                 <!-- Swipe Stamp Overlays -->
-                <div class="stamp-like pointer-events-none absolute top-8 left-7 z-30 border-4 border-miami-cyan text-miami-cyan font-display font-black text-3xl sm:text-4xl px-4 py-1 rounded-xl transform -rotate-12 opacity-0 tracking-widest shadow-lg">
+                <div class="stamp-like pointer-events-none absolute top-8 left-7 z-30 border-4 border-miami-cyan text-miami-cyan font-display font-black text-3xl sm:text-4xl px-4 py-1 rounded-xl transform -rotate-12 opacity-0 tracking-widest shadow-lg bg-black/40 backdrop-blur-sm">
                     SPICY 🔥
                 </div>
-                <div class="stamp-pass pointer-events-none absolute top-8 right-7 z-30 border-4 border-rose-500 text-rose-500 font-display font-black text-3xl sm:text-4xl px-4 py-1 rounded-xl transform rotate-12 opacity-0 tracking-widest shadow-lg">
+                <div class="stamp-pass pointer-events-none absolute top-8 right-7 z-30 border-4 border-rose-500 text-rose-500 font-display font-black text-3xl sm:text-4xl px-4 py-1 rounded-xl transform rotate-12 opacity-0 tracking-widest shadow-lg bg-black/40 backdrop-blur-sm">
                     PASS ✖
                 </div>
 
-                <!-- Top Neon Banner Art -->
-                <div class="relative h-48 sm:h-56 w-full bg-gradient-to-br ${profile.gradient} p-6 flex flex-col justify-between overflow-hidden">
-                    <!-- Decorative Glow Circle -->
-                    <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-white/10 blur-xl"></div>
-                    <div class="absolute left-1/2 bottom-0 transform -translate-x-1/2 translate-y-1/2 w-28 h-28 rounded-full bg-miami-dark/70 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl">
-                        <i class="fa-solid ${profile.icon || 'fa-fire'} text-4xl" style="color: ${profile.accent || '#ff2a85'}"></i>
+                <!-- Top Neon Banner + Local Portrait Image -->
+                <div class="relative h-56 sm:h-64 w-full bg-gradient-to-br ${profile.gradient} p-5 flex flex-col justify-between overflow-hidden">
+                    <!-- Portrait Image from /images folder (falls back cleanly to gradient + icon if missing) -->
+                    <img src="${photoPath}" alt="${escapeHTML(profile.name)}"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        class="portrait-img absolute inset-0 w-full h-full object-cover object-center" />
+                    
+                    <!-- Fallback Neon Emblem (Shown if no local image exists for custom user ads) -->
+                    <div class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-24 h-24 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-2xl">
+                            <i class="fa-solid ${profile.icon || 'fa-pepper-hot'} text-4xl text-white"></i>
+                        </div>
                     </div>
 
+                    <!-- Bottom gradient blend into card body -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#180d33] via-transparent to-black/45 pointer-events-none"></div>
+
                     <!-- Top Pills: Neighborhood & Card Counter -->
-                    <div class="relative z-10 flex items-center justify-between">
-                        <span class="px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
+                    <div class="relative z-20 flex items-center justify-between">
+                        <span class="px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5">
                             <i class="fa-solid fa-location-dot text-miami-pink"></i> ${escapeHTML(profile.neighborhood || 'Miami')}
                         </span>
                         <div class="flex items-center gap-2">
                             ${profile.isNew ? `<span class="px-2.5 py-1 rounded-full bg-miami-cyan text-miami-dark font-extrabold text-[10px] uppercase tracking-wider shadow">Just Posted</span>` : ''}
-                            <span class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-[11px] font-bold text-slate-300">
+                            <span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/10 text-[11px] font-bold text-slate-200">
                                 ${deckQueue.length} in deck
                             </span>
                         </div>
@@ -614,42 +686,42 @@
                 </div>
 
                 <!-- Profile Content Body -->
-                <div class="flex-1 pt-16 px-6 sm:px-8 pb-6 flex flex-col justify-between bg-gradient-to-b from-transparent to-[#090414]/95">
+                <div class="flex-1 pt-3 px-6 sm:px-8 pb-5 flex flex-col justify-between bg-gradient-to-b from-[#180d33] to-[#090414]">
                     <div>
                         <!-- Name & Age -->
-                        <div class="text-center mb-3.5">
+                        <div class="text-center mb-3">
                             <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
                                 ${escapeHTML(profile.name)}<span class="font-normal text-miami-cyan ml-2.5">${escapeHTML(String(profile.age))}</span>
                             </h2>
                         </div>
 
                         <!-- Attributes Pills (Height & Gender) -->
-                        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
-                            <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-3.5">
+                            <span class="px-3.5 py-1 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
                                 <i class="fa-solid fa-ruler-vertical text-miami-cyan"></i> ${escapeHTML(profile.height)}
                             </span>
-                            <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
+                            <span class="px-3.5 py-1 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-1.5">
                                 <i class="fa-solid ${genderIcon} text-miami-pink"></i> ${escapeHTML(profile.gender)}
                             </span>
                         </div>
 
                         <!-- Looking For Highlight Box -->
-                        <div class="mb-4 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-miami-pink/15 to-miami-cyan/15 border border-miami-pink/35 text-center">
-                            <span class="text-[11px] uppercase tracking-widest text-miami-cyan font-bold block mb-0.5">Looking For</span>
-                            <span class="text-sm sm:text-base font-semibold text-white">${escapeHTML(profile.lookingFor)}</span>
+                        <div class="mb-3.5 px-4 py-2 rounded-2xl bg-gradient-to-r from-miami-pink/15 to-miami-cyan/15 border border-miami-pink/35 text-center">
+                            <span class="text-[10px] uppercase tracking-widest text-miami-cyan font-bold block mb-0.5">Looking For</span>
+                            <span class="text-xs sm:text-sm font-semibold text-white">${escapeHTML(profile.lookingFor)}</span>
                         </div>
 
                         <!-- Intro Bio -->
-                        <div class="max-h-28 overflow-y-auto custom-scroll pr-1">
-                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed text-center italic">
+                        <div class="max-h-24 overflow-y-auto custom-scroll pr-1">
+                            <p class="text-slate-200 text-xs sm:text-sm leading-relaxed text-center italic">
                                 "${escapeHTML(profile.intro)}"
                             </p>
                         </div>
                     </div>
 
                     <!-- Subtle Footer Hint -->
-                    <div class="pt-3 text-center">
-                        <span class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Drag card or click arrows</span>
+                    <div class="pt-2 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Drag card or click arrows</span>
                     </div>
                 </div>
             `;
@@ -677,19 +749,21 @@
             const onMove = (clientX, clientY) => {
                 if (!isDragging) return;
                 currentX = clientX - startX;
-                const currentY = (clientY - startY) * 0.25; // slight vertical follow
-                const rotate = 7 + currentX * 0.06;
+                const currentY = (clientY - startY) * 0.25;
+                const rotate = 7 + currentX * 0.05;
 
                 cardEl.style.transform = `translate(${18 + currentX}px, ${14 + currentY}px) rotate(${rotate}deg)`;
 
-                // Opacity of stamps based on drag distance
-                const threshold = 90;
-                if (currentX > 0) {
-                    likeStamp.style.opacity = Math.min(currentX / threshold, 1);
+                // Fade in SPICY or PASS stamps proportionally
+                if (currentX > 25) {
+                    likeStamp.style.opacity = Math.min((currentX - 25) / 85, 1);
                     passStamp.style.opacity = 0;
-                } else {
-                    passStamp.style.opacity = Math.min(Math.abs(currentX) / threshold, 1);
+                } else if (currentX < -25) {
+                    passStamp.style.opacity = Math.min((-currentX - 25) / 85, 1);
                     likeStamp.style.opacity = 0;
+                } else {
+                    likeStamp.style.opacity = 0;
+                    passStamp.style.opacity = 0;
                 }
             };
 
@@ -786,7 +860,7 @@
                 } catch (e) {}
                 updateMatchBadge();
             }
-            showToast(`🔥 You sent a Spark to ${profile.name}!`, 'fa-fire text-miami-cyan');
+            showToast(`🌶️ You added ${profile.name} to your Spices!`, 'fa-pepper-hot text-miami-cyan');
         }
 
         // Rewind Last Swiped Card
@@ -801,29 +875,34 @@
             showToast(`Brought back ${lastAction.profile.name}`, 'fa-rotate-left text-amber-400');
         }
 
-        // Update Sparks Counter
+        // Update Spices Counter
         function updateMatchBadge() {
             matchCountBadge.textContent = likedProfiles.length;
         }
 
-        // Render Liked Profiles inside Sparks Modal
+        // Render Liked Profiles inside Spices Modal
         function renderMatchesModal() {
             const listEl = document.getElementById('matchesList');
             if (likedProfiles.length === 0) {
                 listEl.innerHTML = `
                     <div class="text-center py-10 text-slate-400">
-                        <i class="fa-regular fa-heart text-4xl mb-3 text-miami-pink/50"></i>
-                        <p class="text-sm font-medium">No sparks yet! Swipe right on someone who catches your eye.</p>
+                        <i class="fa-solid fa-pepper-hot text-4xl mb-3 text-miami-pink/50"></i>
+                        <p class="text-sm font-medium">No spices yet! Swipe right on someone who turns up the heat.</p>
                     </div>
                 `;
                 return;
             }
 
-            listEl.innerHTML = likedProfiles.map(p => `
+            listEl.innerHTML = likedProfiles.map(p => {
+                const thumb = getProfileImagePath(p);
+                return `
                 <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${p.gradient} flex items-center justify-center shrink-0 border border-white/15">
-                            <i class="fa-solid ${p.icon || 'fa-fire'} text-white"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${p.gradient} flex items-center justify-center shrink-0 border border-white/15 overflow-hidden">
+                            <img src="${thumb}" alt="${escapeHTML(p.name)}"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                class="w-full h-full object-cover" />
+                            <i class="hidden fa-solid ${p.icon || 'fa-pepper-hot'} text-white"></i>
                         </div>
                         <div>
                             <h4 class="font-display font-bold text-white text-base">${escapeHTML(p.name)}, <span class="text-miami-cyan font-normal">${escapeHTML(String(p.age))}</span></h4>
@@ -831,10 +910,11 @@
                         </div>
                     </div>
                     <span class="px-2.5 py-1 rounded-full bg-miami-pink/20 border border-miami-pink/40 text-miami-pink text-xs font-bold shrink-0">
-                        Sparked
+                        Spiced 🌶️
                     </span>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         // Toast Feedback Helper
@@ -959,12 +1039,10 @@
             charCount.textContent = '0/180';
             closeModal();
             renderDeck();
-            showToast(`✨ ${name}'s ad is now live on the deck!`, 'fa-sparkles text-miami-pink');
+            showToast(`🔥 ${name}'s ad is live on Miami Spice!`, 'fa-fire text-miami-pink');
         });
 
         // Control Buttons & Keyboard Arrow Support
-        document.getElementById('btnPass').addEventListener('click', () => triggerButtonSwipe('left'));
-        document.getElementById('btnLike').addEventListener('click', () => triggerButtonSwipe('right'));
         document.getElementById('sideArrowLeft').addEventListener('click', () => triggerButtonSwipe('left'));
         document.getElementById('sideArrowRight').addEventListener('click', () => triggerButtonSwipe('right'));
         document.getElementById('btnRewind').addEventListener('click', rewindLastCard);
