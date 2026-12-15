@@ -111,6 +111,12 @@
             transition: none !important;
         }
 
+        .swipe-card img {
+            -webkit-user-drag: none;
+            user-drag: none;
+            pointer-events: none;
+        }
+
         /* Custom Scrollbar for Intro text inside cards */
         .custom-scroll::-webkit-scrollbar {
             width: 4px;
@@ -691,9 +697,9 @@
                 <!-- Top Neon Banner + Local Portrait Image -->
                 <div class="relative h-56 sm:h-64 w-full bg-gradient-to-br ${profile.gradient} p-5 flex flex-col justify-between overflow-hidden">
                     <!-- Portrait Image from /images folder (falls back cleanly across .jpeg/.jpg/.png or to gradient + icon) -->
-                    <img src="${photoPath}" alt="${escapeHTML(profile.name)}"
+                    <img src="${photoPath}" alt="${escapeHTML(profile.name)}" draggable="false"
                         onerror="handleImageFallback(this, '${escapeHTML(profile.id)}')"
-                        class="portrait-img absolute inset-0 w-full h-full object-cover object-center" />
+                        class="portrait-img pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center" />
                     
                     <!-- Fallback Neon Emblem (Shown if no local image exists for custom user ads) -->
                     <div class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -821,7 +827,11 @@
             };
 
             // Mouse Events
-            cardEl.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+            cardEl.addEventListener('dragstart', (e) => e.preventDefault());
+            cardEl.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                onStart(e.clientX, e.clientY);
+            });
             window.addEventListener('mousemove', (e) => {
                 if (isDragging) onMove(e.clientX, e.clientY);
             });
